@@ -1,0 +1,210 @@
+.work-grid {
+  padding: clamp(64px, 10vw, 128px) 0;
+}
+
+.work-grid__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.work-grid__label {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.work-grid__heading {
+  margin-bottom: var(--space-1);
+}
+
+.work-grid__subtext {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 400px;
+}
+
+.work-grid__view-all {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity var(--transition-base);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.work-grid__view-all:hover {
+  opacity: 0.8;
+}
+
+.work-grid__bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.work-grid__card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow);
+}
+
+.work-grid__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  border-color: var(--border-hover);
+}
+
+.work-grid__card--large {
+  grid-column: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.work-grid__card--large:nth-child(1) {
+  grid-column: span 7;
+}
+
+.work-grid__card--large:nth-child(4) {
+  grid-column: span 7;
+}
+
+.work-grid__card--small {
+  grid-column: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.work-grid__card--small:nth-child(2) {
+  grid-column: span 5;
+}
+
+.work-grid__card--small:nth-child(3) {
+  grid-column: span 5;
+}
+
+.work-grid__card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-grid__card-image {
+  position: relative;
+  flex: 0 0 70%;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.work-grid__card-image-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.work-grid__card-info {
+  flex: 0 0 30%;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.work-grid__card-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-primary);
+  line-height: 1.25;
+  transition: color var(--transition-slow);
+}
+
+.work-grid__card--small .work-grid__card-title {
+  font-size: 15px;
+}
+
+.work-grid__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.work-grid__card-tag {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  transition: border-color var(--transition-slow), color var(--transition-slow);
+}
+
+.work-grid__card-cta {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  pointer-events: none;
+}
+
+.work-grid__card:hover .work-grid__card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work-grid__card:hover .work-grid__card-tag {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .work-grid__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .work-grid__bento {
+    grid-template-columns: 1fr;
+  }
+
+  .work-grid__card--large,
+  .work-grid__card--small {
+    grid-column: span 1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .work-grid__card-cta {
+    opacity: 1;
+    transform: translateY(0);
+    bottom: auto;
+    right: auto;
+    position: relative;
+    margin-top: 8px;
+    padding: 0 24px 20px;
+  }
+}
